@@ -1,0 +1,10 @@
+{
+  "entrypoint": "src/worker.js",
+  "compatibilityDate": "2026-12-22",
+  "modules": [
+    { "name": "src/worker.js", "type": "esm", "path": "src/worker.js" },
+    { "name": "src/track.js", "type": "esm", "path": "src/track.js" },
+    { "name": "src/dhl-statuses.js", "type": "esm", "path": "src/dhl-statuses.js" }
+  ],
+  "assetsDirectory": "public"
+}
