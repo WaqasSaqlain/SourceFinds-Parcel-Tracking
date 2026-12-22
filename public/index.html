@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SourceFinds Parcel Tracker</title>
+  <meta name="description" content="Track DHL and ASGYL (China) parcels together in one simple list.">
+  <meta name="theme-color" content="#f4efe5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23233128'/%3E%3Cpath d='M14 22l18-9 18 9v20l-18 9-18-9V22z' fill='none' stroke='%23ff6b3d' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M14 22l18 9 18-9M32 31v20' fill='none' stroke='%23ff6b3d' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="topbar">
+        <a class="brand" href="/" aria-label="SourceFinds Parcel Tracker home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="32" height="32"><path d="M12 21l20-10 20 10v22L32 53 12 43V21z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/><path d="M12 21l20 10 20-10M32 31v22" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">SourceFinds<span class="brand-accent">Parcel Tracker</span></span>
+        </a>
+        <span class="topbar-note">No account needed · Saved on this device</span>
+      </div>
+
+      <div class="hero">
+        <p class="eyebrow"><span class="eyebrow-line"></span> One list. Every parcel.</p>
+        <h1>Know where every<br><em>parcel</em> is.</h1>
+        <p class="lede">DHL or a parcel still in China — paste your tracking numbers and SourceFinds checks each one for you.</p>
+        <ul class="carrier-chips" aria-label="Supported carriers">
+          <li><span class="chip-dot dot-dhl"></span>DHL</li>
+          <li><span class="chip-dot dot-asgyl"></span>ASGYL China</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-ticket ticket-back">
+          <span class="ticket-route">CN</span>
+          <span class="ticket-dash"></span>
+          <span class="ticket-route">NL</span>
+        </div>
+        <div class="art-ticket ticket-front">
+          <div class="ticket-head">
+            <span class="ticket-barcode"></span>
+            <span class="ticket-stamp">IN TRANSIT</span>
+          </div>
+          <div class="ticket-route-line">
+            <span class="route-dot"></span>
+            <span class="route-track"><i></i></span>
+            <span class="truck" aria-hidden="true">
+              <svg viewBox="0 0 48 32" width="44" height="30"><path d="M3 6h24v18H3zM27 12h9l7 7v5H27z" fill="currentColor"/><circle cx="12" cy="26" r="4" fill="#f4efe5" stroke="currentColor" stroke-width="3"/><circle cx="35" cy="26" r="4" fill="#f4efe5" stroke="currentColor" stroke-width="3"/></svg>
+            </span>
+            <span class="route-dot route-dot-end"></span>
+          </div>
+          <div class="ticket-foot">
+            <span>CT 7744 8127 2DE</span>
+            <span>1 / 1</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="add-panel" aria-labelledby="add-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Start here</p>
+            <h2 id="add-title">Add your parcels</h2>
+          </div>
+          <span class="panel-badge">Step 1</span>
+        </div>
+
+        <form id="track-form" novalidate>
+          <label class="field field-wide" for="numbers">
+            <span class="field-label">Tracking numbers <small>one per line</small></span>
+            <textarea id="numbers" name="numbers" rows="4" placeholder="Paste one or more tracking numbers…" autocomplete="off" autocapitalize="characters" spellcheck="false" required></textarea>
+          </label>
+
+          <div class="field-row">
+            <label class="field" for="carrier">
+              <span class="field-label">Carrier</span>
+              <span class="select-wrap">
+                <select id="carrier" name="carrier">
+                  <option value="auto" selected>Detect automatically</option>
+                  <option value="dhl">DHL</option>
+                  <option value="asgyl">ASGYL (China site)</option>
+                </select>
+              </span>
+            </label>
+            <label class="field" for="postcode">
+              <span class="field-label">Delivery postcode <small>optional</small></span>
+              <input id="postcode" name="postcode" type="text" placeholder="1234 AB" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="12">
+            </label>
+          </div>
+
+          <p class="field-hint">The delivery postcode is optional. For a DHL parcel it can give extra information. Leave the carrier on <strong>Detect automatically</strong> if you are not sure.</p>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="track-btn">
+              <span class="btn-label">Track parcels</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="form-note">Up to 20 numbers at a time</span>
+          </div>
+        </form>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </section>
+
+      <section class="parcels-section" aria-labelledby="parcels-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Your list</p>
+            <h2 id="parcels-title">Parcels</h2>
+          </div>
+          <div class="section-actions" id="list-actions" hidden>
+            <button class="btn btn-ghost" type="button" id="refresh-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 6M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Refresh all</span>
+            </button>
+            <button class="btn btn-quiet" type="button" id="clear-btn">Clear list</button>
+          </div>
+        </div>
+
+        <div class="summary" id="summary" hidden>
+          <div class="summary-item">
+            <span class="summary-number" id="sum-total">0</span>
+            <span class="summary-label">Parcels</span>
+          </div>
+          <div class="summary-item summary-transit">
+            <span class="summary-number" id="sum-transit">0</span>
+            <span class="summary-label">On the way</span>
+          </div>
+          <div class="summary-item summary-delivered">
+            <span class="summary-number" id="sum-delivered">0</span>
+            <span class="summary-label">Delivered</span>
+          </div>
+          <div class="summary-item summary-issues">
+            <span class="summary-number" id="sum-issues">0</span>
+            <span class="summary-label">Need a look</span>
+          </div>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-route" aria-hidden="true">
+            <span class="empty-dot"></span>
+            <span class="empty-dash"></span>
+            <span class="empty-box">
+              <svg viewBox="0 0 64 64" width="42" height="42"><path d="M12 21l20-10 20 10v22L32 53 12 43V21z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 21l20 10 20-10M32 31v22" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="empty-dash"></span>
+            <span class="empty-dot"></span>
+          </div>
+          <h3>No parcels on the list yet</h3>
+          <p>Paste a tracking number above and press <strong>Track parcels</strong>. Add several at once — one per line.</p>
+        </div>
+
+        <div class="parcel-grid" id="parcels" aria-live="polite"></div>
+      </section>
+
+      <section class="how-panel" aria-labelledby="how-title">
+        <details id="how-details">
+          <summary>
+            <span>
+              <span class="eyebrow">Behind the scenes</span>
+              <span class="how-heading" id="how-title">How this page finds your parcels</span>
+            </span>
+            <span class="how-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="how-body">
+            <ol class="how-steps">
+              <li>
+                <span class="how-num">01</span>
+                <div><h3>You type the numbers</h3><p>The page cleans each number, removes duplicates, and looks at its shape to pick the tracker. <code>JVGL</code>, codes like <code>CT…DE</code> and <code>3S</code> codes go to DHL. If DHL has no scan yet (or does not know the number), the Chinese tracker is asked too. Anything else is sent to the ASGYL China tracker.</p></div>
+              </li>
+              <li>
+                <span class="how-num">02</span>
+                <div><h3>The server asks each carrier</h3><p>Your browser sends the number to this page's own small server at <code>/api/track</code>. That server asks the same public tracking service the carrier's website uses. The server is needed because browsers are not allowed to ask another website's data directly.</p></div>
+              </li>
+              <li>
+                <span class="how-num">03</span>
+                <div><h3>The answer is made simple</h3><p>Each carrier writes its answer in a different way. The server turns them all into one small result: a status, the latest message, the location, and a list of updates. Chinese ASGYL updates are translated into English on the way. The page then shows one card per parcel.</p></div>
+              </li>
+              <li>
+                <span class="how-num">04</span>
+                <div><h3>Your list stays on your device</h3><p>Saved parcels are kept in your browser's local storage. They are not sent to an account or a database. Press <strong>Refresh all</strong> to ask the carriers again.</p></div>
+              </li>
+            </ol>
+            <div class="how-note">
+              <strong>One thing to know about ASGYL:</strong> the China tracker sometimes puts a letter check in front of its page. When that happens, the parcel card shows the picture from ASGYL and a box where you type the letters yourself. This tool never reads or solves the code for you. After you type the right letters, ASGYL shows the tracking for 10 minutes.
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>SourceFinds Parcel Tracker is an independent helper. It is not connected to DHL or ASGYL. Tracking information can be delayed or incomplete. For delivery changes or claims, use the carrier's own website.</p>
+      <p class="footer-small">Data source: each carrier's public tracking service.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
